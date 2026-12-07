@@ -1,0 +1,21 @@
+/** Query key roots. Invalidate by root to refresh every view of a resource. */
+export const qk = {
+  properties: ['properties'] as const,
+  locations: ['locations'] as const,
+  customers: ['customers'] as const,
+  me: ['me'] as const,
+  bookings: ['bookings'] as const,
+  renewals: ['renewals'] as const,
+  payments: ['payments'] as const,
+  statements: ['statements'] as const,
+  partnerLeads: ['partnerLeads'] as const,
+  leads: ['leads'] as const,
+  onboarding: ['onboarding'] as const,
+  tickets: ['tickets'] as const,
+  partners: ['partners'] as const,
+  dashboard: ['dashboard'] as const,
+  reports: ['reports'] as const,
+  users: ['users'] as const,
+  employees: ['employees'] as const,
+  notifications: ['notifications'] as const,
+};

@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Hostella design tokens
+   Brand: deep navy + Hostella magenta, light neutral surfaces.
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-navy-950: #0b0a22;
+  --color-navy-900: #11102f;
+  --color-navy-800: #191641;
+  --color-navy-700: #252159;
+  --color-navy-600: #36317a;
+  --color-navy-500: #4c479a;
+  --color-navy-300: #9d9ac8;
+  --color-navy-100: #e4e3f2;
+  --color-navy-50: #f1f0f9;
+
+  --color-brand-800: #95103f;
+  --color-brand-700: #b3134c;
+  --color-brand-600: #d7195b;
+  --color-brand-500: #e43a74;
+  --color-brand-400: #f16b96;
+  --color-brand-200: #f9c3d5;
+  --color-brand-100: #fce0ea;
+  --color-brand-50: #fef1f5;
+
+  --color-surface: #f7f7fb;
+  --color-ink: #25243a;
+  --color-muted: #66657d;
+  --color-line: #e5e4ef;
+
+  --color-success-600: #16a36a;
+  --color-success-50: #e8f7f0;
+  --color-warning-600: #b97a17;
+  --color-warning-500: #e6a23c;
+  --color-warning-50: #fdf5e6;
+  --color-danger-600: #dc4444;
+  --color-danger-50: #fdeeee;
+  --color-info-600: #3563c9;
+  --color-info-50: #ebf1fd;
+
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(17 16 47 / 0.04), 0 4px 16px -6px rgb(17 16 47 / 0.08);
+  --shadow-pop: 0 12px 40px -12px rgb(17 16 47 / 0.28);
+
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-slide-up: slide-up 0.3s ease-out;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-600; }
+  h1, h2, h3, h4 { @apply text-navy-900 tracking-tight; }
+  ::selection { @apply bg-brand-100 text-navy-900; }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility brand-pattern {
+  background-color: var(--color-navy-900);
+  background-image:
+    radial-gradient(circle at 20% 0%, rgb(215 25 91 / 0.18), transparent 45%),
+    radial-gradient(circle at 100% 100%, rgb(76 71 154 / 0.35), transparent 50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
